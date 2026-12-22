@@ -43,7 +43,7 @@ Not part of the contract: the template `HomeController` (Index, Privacy, Error),
 |---|---|---|---|---|
 | Sign up, log in, forgot/reset password | yes | yes | yes | yes |
 | Submit a repair, view own tickets | no | yes | no | no |
-| Comment on own ticket | no | yes | no | no |
+| Comment on own ticket | no | yes, **completed tickets only** (else `IllegalState`: "Comments can only be added to completed tickets.") | no | no |
 | Employee comments on a ticket | no | no | only a ticket assigned to them; any other ticket is silently ignored | no |
 | Comment on another customer's ticket | no | no effect (silent) | n/a | n/a |
 | View unassigned and own tickets | no | no | yes | no |
@@ -59,6 +59,7 @@ Confirmed 2026-12-22 against `Infrastructure/Security.cs`, `Services.cs` and `Re
 - Customer ownership is enforced in the repository: `GetByIdForCustomer` matches ticket id and customer id, else null, so the comment is dropped.
 - Employee view shows all unassigned tickets plus those assigned to them; they cannot see other employees' tickets in the list. Complete and Comment use `GetByIdForEmployee` (assigned to me), else silently ignored.
 - `AssignToMe` guard checks `ticket.User != null` on an unloaded navigation, so it only blocks when the assignee is the acting employee. Another employee's ticket is reassigned. This is LD-03; the matrix records the behavior as it is, and the owner decides whether Spring reproduces it.
+- Added 2026-12-22 while translating `User.AddComment`: a comment is allowed only on a COMPLETED ticket, for customers and employees alike. In MVC this error is caught and shown in the modal (400 with the same message in REST).
 - Manager actions have no ownership rule; the manager id is only used for the audit entry.
 
 ## What this means for the design (decisions still open)
