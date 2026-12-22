@@ -1,0 +1,13 @@
+package net.davidharris.repair;
+
+import org.junit.jupiter.api.Test;
+import org.springframework.boot.test.context.SpringBootTest;
+
+@SpringBootTest
+class RepairApiApplicationTests {
+
+	@Test
+	void contextLoads() {
+	}
+
+}
