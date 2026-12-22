@@ -1,0 +1,14 @@
+# Decisions log (Spring/Angular conversion)
+
+Each entry: what, who, when, why. The owner delegated these five on 2026-12-22 ("go with your recommendations") after reading `REST-ENDPOINT-MAP.md`.
+
+| Id | Decision | Why |
+|---|---|---|
+| D1 | Another user's ticket on comment/complete returns **404** from the API. Labeled deviation from legacy (silent 200). The `SpringDriver` maps a 404 on these calls to "no effect", so the locked scenarios RULE-033 and RULE-038 are unchanged and still assert no data change. | The security design requires 404 for others' records; REST clients need a signal and it doesn't reveal the ticket exists. |
+| D2 | **Reproduce** LD-03: Take on a ticket another employee holds reassigns it. Document as a legacy defect; any fix is a separate labeled step. | Project rule: translate literally, never mix improvements into a translation. |
+| D3 | **Reproduce** LD-02: an invalid completion comment is an unhandled error, HTTP 500. Fix (400) is a separate labeled step. | Same rule; the locked test RULE_EMP_04 expects 500. |
+| D4 | Write a `SpringDriver` for the existing acceptance suite (scenarios unchanged, only the driver is new). | Keeps "the same tests run against every app". |
+| D5 | Replace the HTML snapshot comparison with a **data comparison**: compare the data each page shows (tickets, comments, counts, audit rows) between the upgraded app and Spring. The 78 locked HTML cases stay as they are for the two .NET apps. Needs a per-page data extraction rule; to be written and reviewed before use. | JSON can't be compared as HTML; comparing data keeps the oracle. |
+
+## Environment
+- JDK 21 (Temurin 21.0.13.1) installed per-user at `C:\Users\Bilbo\tools\jdk-21.0.13.1+2`, not on PATH. Set `JAVA_HOME` to it for builds. Maven 3.8.6 is installed; check Spring Boot 4's minimum Maven.
