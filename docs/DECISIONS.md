@@ -12,3 +12,9 @@ Each entry: what, who, when, why. The owner delegated these five on 2026-12-22 (
 
 ## Environment
 - JDK 21 (Temurin 21.0.13.1) installed per-user at `C:\Users\Bilbo\tools\jdk-21.0.13.1+2`, not on PATH. Set `JAVA_HOME` to it for builds. Maven 3.8.6 is installed; check Spring Boot 4's minimum Maven.
+
+## Service translation notes (2026-12-26)
+- **AccountService is deferred to the security stage.** Its add/edit/delete code is mostly ASP.NET Identity calls (`CreateAsync`, `AddPasswordAsync`, `RemovePasswordAsync`, duplicate-name handling via SQL error numbers). Those mechanisms do not carry over; account creation will go through Cognito. The manager-only user-record logic (soft delete, audit rows, "no longer exists" messages) will be translated then. Nothing is faked in the meantime.
+- **LD-04 (a rejected new password leaves no password)** can't be reproduced once Cognito owns passwords. It will be reported as not reproducible rather than silently dropped.
+- **Ordering and matching:** string OrderBy uses an en-US Collator (the .NET default is culture-sensitive); Contains uses `locate(lower, lower)` (case-insensitive, wildcards literal). Not yet compared against SQL Server collation on real data.
+- **`searchComments(null)`** is treated as "" (legacy would throw). To confirm the pages never pass null.

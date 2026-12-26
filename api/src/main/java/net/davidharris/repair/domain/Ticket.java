@@ -35,6 +35,7 @@ public class Ticket {
     @Column(name = "CompletedDate") private LocalDateTime completedDate;
 
     @OneToMany(mappedBy = "ticket", cascade = CascadeType.ALL)
+    @OrderBy("id")
     private List<Comment> comments = new ArrayList<>();
 
     public Integer getId() { return id; }
