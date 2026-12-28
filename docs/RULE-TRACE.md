@@ -16,7 +16,7 @@ Source of the rules: `master-antique-repair-upgrade/analysis/antique-repair/BUSI
 | 042 to 048 (MGR-01..07) | add, edit, delete employees and customers | **Deferred** with `AccountService` (needs Cognito provisioning). 045 (LD-04) cannot be reproduced once Cognito owns passwords. |
 | 029, 041 (empty-list texts), 054 to 062 (URLs, titles, navigation, browser validation, modals, charts) | presentation | **Angular.** To be asserted in the Angular repo's tests (not started). 054, 055 (`.aspx` redirects, unknown URL) are .NET URL behaviors with no REST meaning. |
 
-Counts: 25 rules have a Spring test (024-028, 030-040, 049, 050 = 5+11+2 = 18 fully; 051-053 partly). 2 are re-expressed, about 30 are security not carried over, 7 are deferred, about 11 are Angular. These counts are approximate where a row groups rules; the table, not the counts, is the record.
+Counts (63 rules): 18 fully tested (024-028, 030-040, 049, 050); 3 partly tested (051-053); 2 re-expressed (001, 002); 22 security not carried over (003-023, 063); 7 deferred (042-048); 11 Angular (029, 041, 054-062).
 
 ## Findings from writing these tests
 - **A real defect in my first controller design:** a class-level `@Transactional` made every service validation error a 500 instead of a 400 (the service marks the outer transaction rollback-only). The earlier `ApiTest` hid it because that test wraps each case in a rolled-back transaction. Fixed: only read endpoints are transactional. `RuleTraceTest` is deliberately non-transactional so this class of bug shows.
