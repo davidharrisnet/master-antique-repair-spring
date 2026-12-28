@@ -18,3 +18,10 @@ Each entry: what, who, when, why. The owner delegated these five on 2026-12-22 (
 - **LD-04 (a rejected new password leaves no password)** can't be reproduced once Cognito owns passwords. It will be reported as not reproducible rather than silently dropped.
 - **Ordering and matching:** string OrderBy uses an en-US Collator (the .NET default is culture-sensitive); Contains uses `locate(lower, lower)` (case-insensitive, wildcards literal). Not yet compared against SQL Server collation on real data.
 - **`searchComments(null)`** is treated as "" (legacy would throw). To confirm the pages never pass null.
+
+## REST controllers (2026-12-27): differences from the draft endpoint map
+- `take` and `complete` return **204** (no body), not 200; 404 when the ticket isn't the caller's (D1). `take` on a ticket another employee holds still succeeds (D2).
+- **401 vs 403.** Legacy redirected both anonymous and wrong-role users to the login page. The API answers 401 (not signed in) and 403 (wrong role). This is forced by REST; the role matrix is tested for both.
+- **Not built yet:** manager add/edit/delete of employees and customers (waits for the security stage with AccountService); the equivalent of ViewEmployee/EditEmployeeSelect is `GET /api/employees/{id}` and `/{id}/tickets`.
+- **Temporary identity.** `TestIdentityFilter` (profile `test-identity`) reads `X-Test-User-Id` and `X-Test-Role`. It exists only so the endpoints can be tested before Cognito; anyone can send those headers, so it must never be active in a deployed app. Without that profile no security chain is configured, which is not a deployable state either; the OIDC/BFF stage replaces both.
+- Controllers are `@Transactional` because DTOs read lazy associations after the service call (open-in-view is off).

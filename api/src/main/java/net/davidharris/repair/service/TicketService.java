@@ -51,22 +51,24 @@ public class TicketService {
      * context, i.e. when the assignee is the acting employee. A ticket held by another employee
      * is reassigned. Here the guard is written to match: it fires only for the same employee.
      */
-    public void assignToMe(int ticketId, Integer employeeId) {
+    public boolean assignToMe(int ticketId, Integer employeeId) {
         Employee employee = employeeId != null ? users.getEmployeeById(employeeId).orElse(null) : null;
         Ticket ticket = tickets.findById(ticketId).orElse(null);
-        if (employee == null || ticket == null) return;
+        if (employee == null || ticket == null) return false;
         User assignee = ticket.getUser();
-        if (assignee != null && employee.getId().equals(assignee.getId())) return;
+        if (assignee != null && employee.getId().equals(assignee.getId())) return true;
         employee.takeTicket(ticket);
         auditLogs.save(AuditLog.of(employee, AuditLog.ActionType.AssignTicket, AuditLog.EntityKind.Ticket, ticket.getId()));
+        return true;
     }
 
-    /** An unassigned or other employee's ticket is silently ignored (RULE-038). An invalid comment throws (LD-02). */
-    public void completeTicket(int ticketId, Integer employeeId, String comment) {
+    /** Returns false when nothing was done (the API answers 404, decision D1). An unassigned or other employee's ticket is silently ignored (RULE-038). An invalid comment throws (LD-02). */
+    public boolean completeTicket(int ticketId, Integer employeeId, String comment) {
         Employee employee = employeeId != null ? users.getEmployeeById(employeeId).orElse(null) : null;
         Ticket ticket = employee != null ? tickets.getByIdForEmployee(ticketId, employee.getId()).orElse(null) : null;
-        if (employee == null || ticket == null) return;
+        if (employee == null || ticket == null) return false;
         employee.completeTicket(ticket, comment);
         auditLogs.save(AuditLog.of(employee, AuditLog.ActionType.CompleteTicket, AuditLog.EntityKind.Ticket, ticket.getId()));
+        return true;
     }
 }
