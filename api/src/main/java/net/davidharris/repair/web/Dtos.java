@@ -8,8 +8,9 @@ import net.davidharris.repair.domain.*;
 public final class Dtos {
     private Dtos() {}
 
-    public record UserRef(Integer id, String userName) {
-        static UserRef of(User u) { return u == null ? null : new UserRef(u.getId(), u.getUserName()); }
+    /** deleted drives the legacy "Deleted" label (RULE-SRCH). */
+    public record UserRef(Integer id, String userName, boolean deleted) {
+        static UserRef of(User u) { return u == null ? null : new UserRef(u.getId(), u.getUserName(), u.isDeleted()); }
     }
 
     public record CommentDto(Integer id, UserRef author, String text, LocalDateTime createdAt) {

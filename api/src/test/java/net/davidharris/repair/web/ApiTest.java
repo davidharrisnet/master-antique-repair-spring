@@ -92,7 +92,7 @@ class ApiTest {
 
     @Test void submitValidatesWithTheLegacyMessage() throws Exception {
         mvc.perform(as(post("/api/tickets").contentType(MediaType.APPLICATION_JSON).content("{\"description\":\" \"}"), alice, "CUSTOMER"))
-            .andExpect(status().isBadRequest()).andExpect(jsonPath("$.message").value("Description is required."));
+            .andExpect(status().isBadRequest()).andExpect(jsonPath("$.message").value("Please describe the item and the repair needed."));
         mvc.perform(as(post("/api/tickets").contentType(MediaType.APPLICATION_JSON).content("{\"description\":\"new\"}"), alice, "CUSTOMER"))
             .andExpect(status().isCreated()).andExpect(jsonPath("$.state").value("SUBMITTED"));
     }

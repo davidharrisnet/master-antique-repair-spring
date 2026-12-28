@@ -14,11 +14,11 @@ import org.springframework.web.bind.annotation.*;
  * Customer and Employee ticket endpoints (REST-ENDPOINT-MAP.md). Role checks are in SecurityConfig.
  * Decision D1: a ticket the caller does not own answers 404 (legacy was a silent no-op).
  * Decision D3 / LD-02: an invalid completion comment is NOT caught, so it is HTTP 500, as legacy.
- * @Transactional here because the DTOs read lazy associations after the service call returns.
+ * Only the read endpoints are @Transactional (their DTOs read lazy associations). The write endpoints must NOT be:
+ * a service that throws inside an outer transaction marks it rollback-only, and the 400 answer would become a 500.
  */
 @RestController
 @RequestMapping("/api/tickets")
-@Transactional
 public class TicketsController {
     private final TicketService tickets;
     private final CommentService comments;
@@ -30,6 +30,7 @@ public class TicketsController {
 
     private static Integer me(Authentication a) { return (Integer) a.getPrincipal(); }
 
+    @Transactional(readOnly = true)
     @GetMapping("/mine")
     public List<TicketDto> mine(Authentication a) {
         return tickets.getMyTickets(me(a)).stream().map(t -> TicketDto.of(t, true)).toList();
@@ -37,6 +38,10 @@ public class TicketsController {
 
     @PostMapping
     public ResponseEntity<?> submit(@RequestBody NewTicket body, Authentication a) {
+        // RULE-TKT-02: legacy's page validator answers a blank description before the domain rule runs.
+        if (body.description() == null || body.description().isBlank()) {
+            return ResponseEntity.badRequest().body(new ErrorBody("Please describe the item and the repair needed."));
+        }
         try {
             Ticket t = tickets.submitTicket(me(a), body.description());
             if (t == null) return ResponseEntity.status(HttpStatus.NOT_FOUND).build();
@@ -46,11 +51,13 @@ public class TicketsController {
         }
     }
 
+    @Transactional(readOnly = true)
     @GetMapping("/unassigned")
     public List<TicketDto> unassigned() {
         return tickets.getUnassignedWithCustomer().stream().map(t -> TicketDto.of(t, false)).toList();
     }
 
+    @Transactional(readOnly = true)
     @GetMapping("/assigned-to-me")
     public List<TicketDto> assignedToMe(Authentication a) {
         return tickets.getAssignedTo(me(a)).stream().map(t -> TicketDto.of(t, true)).toList();
