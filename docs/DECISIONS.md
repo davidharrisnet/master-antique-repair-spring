@@ -39,7 +39,7 @@ Reading the acceptance suite showed D4 cannot work as written. `IAppDriver` retu
 - **For the security stage:** the OIDC/BFF security chain must also permit the ERROR dispatch, and `LiveServerStatusTest` must pass against it.
 
 ## Data comparison with the .NET app (D5, 2026-12-29)
-- **Built:** `equivalence/compare_data.py`, rule in `equivalence/EXTRACTION-RULE.md`. **The owner has not reviewed the rule yet**, so the results are provisional.
+- **Built:** `equivalence/compare_data.py`, rule in `equivalence/EXTRACTION-RULE.md`. The owner (David Harris) accepted the rule on 2026-12-29, after the runs below.
 - **First complete run** (`equivalence/runs/02-first-complete`): 251 of 540 cases the same. Comment search, audit log, metrics and the search lists all matched. Four causes for the rest, all omissions in the API:
   1. comment authors had no role, so employee and customer comments could not be listed apart;
   2. employee and customer details had no created date;

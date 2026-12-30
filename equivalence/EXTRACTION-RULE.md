@@ -1,6 +1,6 @@
 # Data comparison rule: .NET app pages against the Spring API (decision D5)
 
-**Status: PROPOSED, 2026-12-29. Not yet reviewed by the owner.** Results made with it are provisional until it is accepted.
+**Status: accepted by David Harris (owner), 2026-12-29,** after runs 01 to 04 were made with it. A change to this rule needs a new approval and a new run.
 
 `compare_data.py` applies this rule. It asks: *for the same rows, does the API return the data each .NET page shows?* It does not test the Angular screens, writes, or security.
 
