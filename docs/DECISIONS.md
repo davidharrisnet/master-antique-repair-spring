@@ -37,3 +37,15 @@ Reading the acceptance suite showed D4 cannot work as written. `IAppDriver` retu
 - **Live end-to-end run.** The Angular repo's `e2e/` (Playwright, driving the installed Edge) starts this API with the seed and the Angular dev server on their own ports (8081, 4300; 8080 was taken by an unrelated process on this machine), then drives the customer, employee and manager screens through the dev-server proxy. 4 tests pass, twice from fresh servers.
 - **Finding (fixed): a live server answered 401 for every 403, 400 and 500.** Spring Security denied the servlet container's ERROR dispatch to `/error`, on which the temporary identity filter does not run, so any status sent with `sendError` became 401: a wrong role, malformed JSON, a non-numeric id, and LD-02's deliberate 500. MockMvc never dispatches to `/error`, so all 116 tests passed. Fixed in `SecurityConfig` by permitting only the ERROR dispatch (a request for `/error` itself is still denied). `LiveServerStatusTest` checks the statuses over real HTTP; run without the fix, it fails 4 of its 6 tests.
 - **For the security stage:** the OIDC/BFF security chain must also permit the ERROR dispatch, and `LiveServerStatusTest` must pass against it.
+
+## Data comparison with the .NET app (D5, 2026-12-29)
+- **Built:** `equivalence/compare_data.py`, rule in `equivalence/EXTRACTION-RULE.md`. **The owner has not reviewed the rule yet**, so the results are provisional.
+- **First complete run** (`equivalence/runs/02-first-complete`): 251 of 540 cases the same. Comment search, audit log, metrics and the search lists all matched. Four causes for the rest, all omissions in the API:
+  1. comment authors had no role, so employee and customer comments could not be listed apart;
+  2. employee and customer details had no created date;
+  3. no list of active accounts in name order (the manager page's lists);
+  4. the manager page's unassigned list was only available to employees.
+- **Fixed:** `role` on user references, `createdAt` on `GET /api/employees/{id}` and `/customers/{id}`, `?active=true` on both lists, and comments sorted by date as the pages do. For the fourth, **no permission was added**: managers already read every ticket, so the client keeps those with no assignee.
+- **After the fixes** (`runs/03-after-fixes`): 544 of 544 the same. The four extra cases are the active-customers list and three more audit pages, which come from the logins.
+- **Planted fault** (`runs/04-planted-fault`, reversed customer ticket order in a scratch copy): 19 cases differ, as they should.
+- **Not covered:** writes, the Angular display, and SQL Server's own text matching and sorting, because Spring runs on H2 here (the Java driver cannot reach LocalDB).

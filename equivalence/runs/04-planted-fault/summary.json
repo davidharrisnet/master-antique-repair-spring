@@ -1,0 +1,190 @@
+{
+ "date": "2026-12-29T23:08:10",
+ "catalog": "AntiqueRepairData20261229",
+ "daysShifted": 0,
+ "rows": {
+  "Users": 237,
+  "Tickets": 97,
+  "Comments": 67,
+  "AuditLogs": 843
+ },
+ "cases": 546,
+ "same": 527,
+ "different": 19,
+ "seconds": 47.5,
+ "byPage": {
+  "customer-page": {
+   "cases": 8,
+   "different": 8
+  },
+  "employee-page": {
+   "cases": 3,
+   "different": 0
+  },
+  "manager-page": {
+   "cases": 3,
+   "different": 0
+  },
+  "search-page": {
+   "cases": 1,
+   "different": 0
+  },
+  "ticket": {
+   "cases": 101,
+   "different": 0
+  },
+  "customer": {
+   "cases": 163,
+   "different": 11
+  },
+  "employee": {
+   "cases": 81,
+   "different": 0
+  },
+  "comment-search": {
+   "cases": 13,
+   "different": 0
+  },
+  "audit": {
+   "cases": 172,
+   "different": 0
+  },
+  "metrics": {
+   "cases": 1,
+   "different": 0
+  }
+ },
+ "groups": [
+  {
+   "page": "customer-page",
+   "field": "[].allComments",
+   "kind": "differs",
+   "count": 16,
+   "cases": [
+    "customer-page:customer1",
+    "customer-page:customer2",
+    "customer-page:customer3",
+    "customer-page:customer4",
+    "customer-page:customer5",
+    "customer-page:customer6",
+    "customer-page:customer7",
+    "customer-page:customer8"
+   ]
+  },
+  {
+   "page": "customer-page",
+   "field": "[].customerComments",
+   "kind": "differs",
+   "count": 16,
+   "cases": [
+    "customer-page:customer1",
+    "customer-page:customer2",
+    "customer-page:customer3",
+    "customer-page:customer4",
+    "customer-page:customer5",
+    "customer-page:customer6",
+    "customer-page:customer7",
+    "customer-page:customer8"
+   ]
+  },
+  {
+   "page": "customer-page",
+   "field": "[].description",
+   "kind": "differs",
+   "count": 16,
+   "cases": [
+    "customer-page:customer1",
+    "customer-page:customer2",
+    "customer-page:customer3",
+    "customer-page:customer4",
+    "customer-page:customer5",
+    "customer-page:customer6",
+    "customer-page:customer7",
+    "customer-page:customer8"
+   ]
+  },
+  {
+   "page": "customer-page",
+   "field": "[].employeeComments",
+   "kind": "differs",
+   "count": 16,
+   "cases": [
+    "customer-page:customer1",
+    "customer-page:customer2",
+    "customer-page:customer3",
+    "customer-page:customer4",
+    "customer-page:customer5",
+    "customer-page:customer6",
+    "customer-page:customer7",
+    "customer-page:customer8"
+   ]
+  },
+  {
+   "page": "customer-page",
+   "field": "[].id",
+   "kind": "differs",
+   "count": 16,
+   "cases": [
+    "customer-page:customer1",
+    "customer-page:customer2",
+    "customer-page:customer3",
+    "customer-page:customer4",
+    "customer-page:customer5",
+    "customer-page:customer6",
+    "customer-page:customer7",
+    "customer-page:customer8"
+   ]
+  },
+  {
+   "page": "customer-page",
+   "field": "[].state",
+   "kind": "differs",
+   "count": 16,
+   "cases": [
+    "customer-page:customer1",
+    "customer-page:customer2",
+    "customer-page:customer3",
+    "customer-page:customer4",
+    "customer-page:customer5",
+    "customer-page:customer6",
+    "customer-page:customer7",
+    "customer-page:customer8"
+   ]
+  },
+  {
+   "page": "customer-page",
+   "field": "[].submitted",
+   "kind": "differs",
+   "count": 16,
+   "cases": [
+    "customer-page:customer1",
+    "customer-page:customer2",
+    "customer-page:customer3",
+    "customer-page:customer4",
+    "customer-page:customer5",
+    "customer-page:customer6",
+    "customer-page:customer7",
+    "customer-page:customer8"
+   ]
+  },
+  {
+   "page": "customer",
+   "field": "tickets[][]",
+   "kind": "differs",
+   "count": 60,
+   "cases": [
+    "customer:10",
+    "customer:11",
+    "customer:110",
+    "customer:12",
+    "customer:190",
+    "customer:35",
+    "customer:5",
+    "customer:6",
+    "customer:7",
+    "customer:8",
+    "customer:9"
+   ]
+  }
+ ]
+}

@@ -27,6 +27,9 @@ public class SearchService {
     public Customer getCustomerById(int id) { return users.getCustomerById(id).orElse(null); }
     public List<Ticket> getTicketsForCustomer(int id) { return tickets.getByCustomer(id); }
     public List<Employee> getEmployeeDropdownList() { return users.getAllEmployeesOrderedById(); }
+    /** Legacy AccountService.GetActiveEmployees / GetActiveCustomers; here until AccountService is translated. */
+    public List<Employee> getActiveEmployees() { return users.getActiveEmployeesOrderedByName(); }
+    public List<Customer> getActiveCustomers() { return users.getActiveCustomers(); }
     public Employee getEmployeeById(int id) { return users.getEmployeeById(id).orElse(null); }
     public List<Ticket> getTicketsForEmployee(int id) { return tickets.getByEmployee(id); }
 

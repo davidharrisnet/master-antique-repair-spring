@@ -1,0 +1,58 @@
+{
+ "date": "2026-12-29T23:07:14",
+ "catalog": "AntiqueRepairData20261229",
+ "daysShifted": 0,
+ "rows": {
+  "Users": 237,
+  "Tickets": 97,
+  "Comments": 67,
+  "AuditLogs": 831
+ },
+ "cases": 544,
+ "same": 544,
+ "different": 0,
+ "seconds": 34.6,
+ "byPage": {
+  "customer-page": {
+   "cases": 8,
+   "different": 0
+  },
+  "employee-page": {
+   "cases": 3,
+   "different": 0
+  },
+  "manager-page": {
+   "cases": 3,
+   "different": 0
+  },
+  "search-page": {
+   "cases": 1,
+   "different": 0
+  },
+  "ticket": {
+   "cases": 101,
+   "different": 0
+  },
+  "customer": {
+   "cases": 163,
+   "different": 0
+  },
+  "employee": {
+   "cases": 81,
+   "different": 0
+  },
+  "comment-search": {
+   "cases": 13,
+   "different": 0
+  },
+  "audit": {
+   "cases": 170,
+   "different": 0
+  },
+  "metrics": {
+   "cases": 1,
+   "different": 0
+  }
+ },
+ "groups": []
+}

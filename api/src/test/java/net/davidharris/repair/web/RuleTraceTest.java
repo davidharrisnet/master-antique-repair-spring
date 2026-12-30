@@ -191,9 +191,26 @@ class RuleTraceTest {
     }
 
     @Test void RULE_050_MGR_09_unassigned_list_shows_customer_name() throws Exception {
-        int c = customer(), e = employee(); int t = submit(c, "x");
-        String res = mvc.perform(as(get("/api/tickets/unassigned"), e, "EMPLOYEE")).andExpect(status().isOk()).andReturn().getResponse().getContentAsString();
-        assertThat(JsonPath.<java.util.List<String>>read(res, "$[?(@.id==" + t + ")].customer.userName")).hasSize(1).doesNotContainNull();
+        // As the MANAGER: until 2026-12-29 this test wrongly asked as an employee (found by equivalence/compare_data.py).
+        // Managers read every ticket, so the client keeps the ones with no assignee; no extra permission is needed.
+        int c = customer(), m = manager(); int t = submit(c, "x");
+        String res = mvc.perform(as(get("/api/tickets"), m, "MANAGER")).andExpect(status().isOk()).andReturn().getResponse().getContentAsString();
+        assertThat(JsonPath.<java.util.List<String>>read(res, "$[?(@.id==" + t + " && @.assignee==null)].customer.userName")).hasSize(1).doesNotContainNull();
+    }
+
+    @Test void data_the_pages_show_comment_author_kind_created_date_and_active_list() throws Exception {
+        int c = customer(), e = employee(), m = manager(); int t = submit(c, "x"); take(e, t); complete(e, t, "done");
+        mvc.perform(as(json(post("/api/tickets/" + t + "/comments"), "{\"text\":\"thanks\"}"), c, "CUSTOMER")).andExpect(status().isCreated());
+        mvc.perform(as(get("/api/tickets/" + t), m, "MANAGER")).andExpect(jsonPath("$.comments[0].author.role").value("EMPLOYEE"))
+            .andExpect(jsonPath("$.comments[1].author.role").value("CUSTOMER"));
+        for (String who : new String[] {"employees/" + e, "customers/" + c}) {
+            mvc.perform(as(get("/api/" + who), m, "MANAGER")).andExpect(status().isOk()).andExpect(jsonPath("$.createdAt").exists());
+        }
+        for (String list : new String[] {"employees", "customers"}) {
+            String res = mvc.perform(as(get("/api/" + list + "?active=true"), m, "MANAGER")).andExpect(status().isOk()).andReturn().getResponse().getContentAsString();
+            assertThat(JsonPath.<java.util.List<Boolean>>read(res, "$[*].deleted")).isNotEmpty().doesNotContain(true);
+            assertThat(JsonPath.<java.util.List<String>>read(res, "$[*].userName")).isSortedAccordingTo(String.CASE_INSENSITIVE_ORDER);
+        }
     }
 
     @Test void RULE_051_SRCH_ticket_detail_comment_search_and_deleted_label() throws Exception {

@@ -26,22 +26,27 @@ public class ManagerController {
         this.metrics = metrics;
     }
 
+    /** All by id (the search page's list), or with active=true the non-deleted ones by name (the manager page's list). */
     @GetMapping("/employees")
-    public List<UserRef> employees() { return search.getEmployeeDropdownList().stream().map(UserRef::of).toList(); }
+    public List<UserRef> employees(@RequestParam(defaultValue = "false") boolean active) {
+        return (active ? search.getActiveEmployees() : search.getEmployeeDropdownList()).stream().map(UserRef::of).toList();
+    }
 
     @GetMapping("/customers")
-    public List<UserRef> customers() { return search.getCustomerDropdownList().stream().map(UserRef::of).toList(); }
+    public List<UserRef> customers(@RequestParam(defaultValue = "false") boolean active) {
+        return (active ? search.getActiveCustomers() : search.getCustomerDropdownList()).stream().map(UserRef::of).toList();
+    }
 
     @GetMapping("/employees/{id}")
-    public ResponseEntity<UserRef> employee(@PathVariable int id) {
+    public ResponseEntity<PersonDto> employee(@PathVariable int id) {
         Employee e = search.getEmployeeById(id);
-        return e == null ? ResponseEntity.notFound().build() : ResponseEntity.ok(UserRef.of(e));
+        return e == null ? ResponseEntity.notFound().build() : ResponseEntity.ok(PersonDto.of(e));
     }
 
     @GetMapping("/customers/{id}")
-    public ResponseEntity<UserRef> customer(@PathVariable int id) {
+    public ResponseEntity<PersonDto> customer(@PathVariable int id) {
         Customer c = search.getCustomerById(id);
-        return c == null ? ResponseEntity.notFound().build() : ResponseEntity.ok(UserRef.of(c));
+        return c == null ? ResponseEntity.notFound().build() : ResponseEntity.ok(PersonDto.of(c));
     }
 
     @GetMapping("/employees/{id}/tickets")
